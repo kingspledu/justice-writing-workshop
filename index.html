@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Is Justice? — 영·한 투트랙 논증 글쓰기 워크숍 (B5 Web Edition)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --teal: #2F5D78; --ko: #8C4A3B; --ink: #1E293B; --muted: #475569; --border: #CBD5E1; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', 'Noto Sans KR', sans-serif; background: #F8FAFC; color: var(--ink); padding-bottom: 90px; }
+    .hero { background: #FFFFFF; border-bottom: 1px solid var(--border); padding: 36px 20px; }
+    .hero-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; }
+    .kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: var(--teal); text-transform: uppercase; margin-bottom: 8px; }
+    .hero h1 { font-family: 'Source Serif 4', serif; font-size: 40px; margin: 0 0 10px 0; line-height: 1.1; }
+    .hero .sub { font-size: 16px; color: var(--muted); line-height: 1.6; margin: 0 0 20px 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px; font-weight: 700; font-size: 14.5px; text-decoration: none; transition: transform 0.15s; }
+    .hero-btn:hover { transform: translateY(-2px); }
+    .hero-btn.primary { background: var(--teal); color: #fff; }
+    .hero-btn.secondary { background: var(--ko); color: #fff; }
+    .hero-photo img { width: 100%; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 12px 30px rgba(15, 23, 42, 0.10); }
+    .stats-row { max-width: 1100px; margin: 22px auto 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .stat-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .stat-card .num { font-size: 20px; font-weight: 800; color: var(--teal); }
+    .stat-card .lbl { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .section { max-width: 1100px; margin: 28px auto 0 auto; padding: 0 20px; }
+    .section h2 { font-size: 20px; font-weight: 800; margin: 0 0 14px 0; color: var(--ink); }
+    .unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+    .unit-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05); }
+    .unit-thumb { position: relative; height: 155px; overflow: hidden; background: #e2e8f0; }
+    .unit-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .unit-badge { position: absolute; top: 10px; left: 10px; background: rgba(20, 34, 46, 0.85); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
+    .unit-body { padding: 14px 16px; display: flex; flex-direction: column; flex: 1; }
+    .unit-body h3 { margin: 0 0 6px 0; font-size: 16px; color: var(--teal); }
+    .q-en { font-family: 'Source Serif 4', serif; font-size: 13.5px; font-weight: 600; margin: 0 0 4px 0; line-height: 1.38; }
+    .q-ko { font-size: 12.5px; color: var(--muted); margin: 0 0 12px 0; line-height: 1.45; }
+    .unit-links { margin-top: auto; display: flex; gap: 8px; }
+    .unit-links a { flex: 1; text-align: center; padding: 7px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none; }
+    .btn-en { background: #EFF6FA; color: var(--teal); border: 1px solid #BFD5E2; }
+    .btn-ko { background: #FAF3F0; color: var(--ko); border: 1px solid #E3C7BF; }
+    @media (max-width: 780px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    
+/* === FLOATING TOC & NAVIGATION BAR (Screen Only — Hidden on Print!) === */
+.web-float-bar {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(20, 34, 46, 0.94);
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(10px);
+  font-family: 'Inter', 'Noto Sans KR', sans-serif;
+  font-size: 12.5px;
+  max-width: 96vw;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.web-float-bar a, .web-float-bar button {
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.web-float-bar a:hover, .web-float-bar button:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+.web-float-bar a.active {
+  background: #3B6E8C;
+  border-color: #63a4c7;
+  color: #ffffff;
+}
+.web-float-bar a.active-ko {
+  background: #8C4A3B;
+  border-color: #c77b69;
+  color: #ffffff;
+}
+.web-float-bar select {
+  background: #1e3446;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  max-width: 220px;
+  cursor: pointer;
+}
+.web-float-bar .page-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.web-float-bar .page-jump input {
+  width: 44px;
+  background: #ffffff;
+  color: #111827;
+  border: none;
+  border-radius: 6px;
+  padding: 2px 5px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+.web-float-bar .sep {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.2);
+}
+/* Side-by-side Spread Mode for Teacher's Book */
+body.spread-mode {
+  display: grid;
+  grid-template-columns: repeat(2, 182mm);
+  justify-content: center;
+  gap: 6mm 4mm;
+  padding: 12mm 6mm 90px 6mm;
+}
+body.spread-mode .gw-page {
+  margin: 0 !important;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.14);
+}
+body:not(.spread-mode) {
+  padding-top: 10mm;
+  padding-bottom: 85px;
+}
+@media print {
+  .web-float-bar { display: none !important; }
+  body, body.spread-mode {
+    display: block !important;
+    padding: 0 !important;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="kicker">GREAT WRITING 2 CURRICULUM × MICHAEL SANDEL'S JUSTICE · B5 EDITION</div>
+        <h1>What Is Justice?</h1>
+        <p class="sub">
+          국제학교 5~6학년 대상 <strong>3주 24편 영·한 투트랙 논증 글쓰기 워크숍</strong>.<br>
+          학생용 교재(234p)와 1:1 마주보기 교사용 지도서(468p · N / N-T)를 웹에서 바로 열람하고 B5 판형으로 인쇄할 수 있습니다.
+        </p>
+        <div class="hero-actions">
+          <a class="hero-btn primary" href="student-book.html">📘 학생용 교재 열기 (234p)</a>
+          <a class="hero-btn secondary" href="teachers-book.html">📕 교사용 지도서 열기 (468p)</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/photos/cover.jpg" alt="What Is Justice Cover" />
+      </div>
+    </div>
+  </header>
+
+  <section class="stats-row">
+    <div class="stat-card"><div class="num">12 Units</div><div class="lbl">『정의란 무엇인가』 12개 핵심 딜레마</div></div>
+    <div class="stat-card"><div class="num">24 Pieces</div><div class="lbl">3주 완성 영·한 이중언어 포트폴리오</div></div>
+    <div class="stat-card"><div class="num">588 Drills</div><div class="lbl">전 단원 7-Clue Clinic (7대 기준 반복)</div></div>
+    <div class="stat-card"><div class="num">234p / 468p</div><div class="lbl">B5 학생용 &amp; 1:1 마주보기 교사용</div></div>
+  </section>
+
+  <main class="section">
+    <h2>12개 단원 바로가기 (클릭하면 해당 단원 페이지로 즉시 이동)</h2>
+    <div class="unit-grid">
+      
+    <div class="unit-card">
+      <div class="unit-thumb">
+        <img src="assets/photos/u01.jpg" alt="Unit 01" loading="lazy" />
+        <span class="unit-badge">WEEK 1 · UNIT 01</span>
+      </div>
+      <div class="unit-body">
+        <h3>Paragraphs</h3>
+        <p class="q-en">Should one person be sacrificed to save five?</p>
+        <p class="q-ko">다섯 명을 구하기 위해 한 명을 희생시켜도 될까?</p>
+        <div class="unit-links">
+          <a class="btn-en" href="student-book.html#p5">📘 학생용 p.5</a>
+          <a class="btn-ko" href="teachers-book.html#p9">📕 교사용 p.5-T</a>
+        </div>
+      </div>
+    </div>
+    <div class="unit-card">
+      <div class="unit-thumb">
+        <img src="assets/photos/u02.jpg" alt="Unit 02" loading="lazy" />
+        <span class="unit-badge">WEEK 1 · UNIT 02</span>
+      </div>
+      <div class="unit-body">
+        <h3>Developing Ideas</h3>
+        <p class="q-en">Should the majority&#x27;s happiness always win?</p>
+        <p class="q-ko">다수의 행복이 언제나 최우선이어야 할까?</p>
+        <div class="unit-links">
+          <a class="btn-en" href="student-book.html#p24">📘 학생용 p.24</a>
+          <a class="btn-ko" href="teachers-book.html#p47">📕 교사용 p.24-T</a>
+        </div>
+      </div>
+    </div>
+    <div class="unit-card">
+      <div class="unit-thumb">
+        <img src="assets/photos/u03.jpg" alt="Unit 03" loading="lazy" />
+        <span class="unit-badge">WEEK 1 · UNIT 03</span>
+      </div>
+      <div class="unit-body">
+        <h3>Topic Sentences</h3>
+        <p class="q-en">Should parents or schools strictly limit kids&#x27; screen time?</p>
+        <p class="q-ko">부모나 학교가 청소년의 스마트폰·게임 시간을 엄격히 제한해도 될까?</p>
+        <div class="unit-links">
+          <a class="btn-en" href="student-book.html#p43">📘 학생용 p.43</a>
+          <a class="btn-ko" href="teachers-book.html#p85">📕 교사용 p.43-T</a>
+        </div>
+      </div>
+    </div>
+    <div class="unit-card">
+      <div class="unit-thumb">
+        <img src="assets/photos/u04.jpg" alt="Unit 04" loading="lazy" />
+        <span class="unit-badge">WEEK 1 · UNIT 04</span>
+      </div>
+      <div class="unit-body">
+        <h3>Supporting &amp; Concluding Sentences</h3>
+        <p class="q-en">Should students who earn extra points or prize money have to share with others?</p>
+        <p class="q-ko">노력해서 얻은 보너스 점수나 상금을 다른 친구와 나누는 것이 의무일까?</p>
+        <div class="unit-links">
+          <a class="btn-en" href="student-book.html#p62">📘 학생용 p.62</a>
+          <a class="btn-ko" href="teachers-book.html#p123">📕 교사용 p.62-T</a>
+        </div>
+      </div>
+    </div>
+    <div class="unit-card">
+      <div class="unit-thumb">
+        <img src="assets/photos/u05.jpg" alt="Unit 05" loading="lazy" />
+        <span class="unit-badge">WEEK 2 · UNIT 05</span>
+      </div>
+      <div class="unit-body">
+        <h3>Paragraph Review: Unity &amp; Coherence</h3>
+        <p class="q-en">Should students be allowed to buy a &#x27;Line-Jump Pass&#x27; at the school cafeteria?</p>
+        <p class="q-ko">학교 급식실이나 매점에서 돈을 내고 ‘새치기 패스’를 사도 될까?</p>
+        <div class="unit-links">
+          <a class="btn-en" href="student-book.html#p81">📘 학생용 p.81</a>
+          <a class="btn-ko" href="teachers-book.html#p161">📕 교사용 p.81-T</a>
+        </div>
+      </div>
+    </div>
+    <div class="unit-card">
+      <div class="unit-thumb">
+        <img src="assets/photos/u06.jpg" alt="Unit 06" loading="lazy" />
+        <span class="unit-badge">WEEK 2 · UNIT 06</span>
+      </div>
+      <div class="unit-body">
+        <h3>Definition Paragraphs</h3>
+        <p class="q-en">Is a kind act still &#x27;good&#x27; if you only do it for social media likes or a prize?</p>
+        <p class="q-ko">SNS ‘좋아요’나 상을 받으려고 한 선행도 진짜 착한 행동일까?</p>
+        <div class="unit-links">
+          <a class="btn-en" href="student-book.html#p100">📘 학생용 p.100</a>
+          <a class="btn-ko" href="teachers-book.html#p199">📕 교사용 p.100-T</a>
+        </div>
+      </div>
+    </div>
+    <div class="unit-card">
+      <div class="unit-thumb">
+        <img src="assets/photos/u07.jpg" alt="Unit 07" loading="lazy" />
+        <span class="unit-badge">WEEK 2 · UNIT 07</span>
+      </div>
+      <div class="unit-body">
+        <h3>Process Paragraphs</h3>
+        <p class="q-en">If you didn&#x27;t know whether you&#x27;d be the strongest or weakest student, how should a class design fair rules?</p>
+        <p class="q-ko">내가 1등일지 꼴찌일지 모른다면, 공정한 교실 규칙을 어떤 단계로 만들어야 할까?</p>
+        <div class="unit-links">
+          <a class="btn-en" href="student-book.html#p119">📘 학생용 p.119</a>
+          <a class="btn-ko" href="teachers-book.html#p237">📕 교사용 p.119-T</a>
+        </div>
+      </div>
+    </div>
+    <div class="unit-card">
+      <div class="unit-thumb">
+        <img src="assets/photos/u08.jpg" alt="Unit 08" loading="lazy" />
+        <span class="unit-badge">WEEK 2 · UNIT 08</span>
+      </div>
+      <div class="unit-body">
+        <h3>Descriptive Paragraphs</h3>
+        <p class="q-en">If you pay a classmate to do your homework or art project, is it fair if both agree?</p>
+        <p class="q-ko">서로 합의했다면 친구에게 돈을 주고 숙제나 수행평가를 맡겨도 괜찮을까?</p>
+        <div class="unit-links">
+          <a class="btn-en" href="student-book.html#p138">📘 학생용 p.138</a>
+          <a class="btn-ko" href="teachers-book.html#p275">📕 교사용 p.138-T</a>
+        </div>
+      </div>
+    </div>
+    <div class="unit-card">
+      <div class="unit-thumb">
+        <img src="assets/photos/u09.jpg" alt="Unit 09" loading="lazy" />
+        <span class="unit-badge">WEEK 3 · UNIT 09</span>
+      </div>
+      <div class="unit-body">
+        <h3>Opinion Paragraphs</h3>
+        <p class="q-en">Should a student with fewer resources get extra support or a head start in a school competition?</p>
+        <p class="q-ko">배움의 환경이 어려운 학생에게 대회나 입시에서 추가 지원이나 가산점을 주는 것이 공정할까?</p>
+        <div class="unit-links">
+          <a class="btn-en" href="student-book.html#p157">📘 학생용 p.157</a>
+          <a class="btn-ko" href="teachers-book.html#p313">📕 교사용 p.157-T</a>
+        </div>
+      </div>
+    </div>
+    <div class="unit-card">
+      <div class="unit-thumb">
+        <img src="assets/photos/u10.jpg" alt="Unit 10" loading="lazy" />
+        <span class="unit-badge">WEEK 3 · UNIT 10</span>
+      </div>
+      <div class="unit-body">
+        <h3>Narrative Paragraphs</h3>
+        <p class="q-en">Is it ever right to tell a lie to protect a friend&#x27;s feelings?</p>
+        <p class="q-ko">친구의 마음을 지켜 주기 위해서라면 ‘선의의 거짓말’을 해도 될까?</p>
+        <div class="unit-links">
+          <a class="btn-en" href="student-book.html#p176">📘 학생용 p.176</a>
+          <a class="btn-ko" href="teachers-book.html#p351">📕 교사용 p.176-T</a>
+        </div>
+      </div>
+    </div>
+    <div class="unit-card">
+      <div class="unit-thumb">
+        <img src="assets/photos/u11.jpg" alt="Unit 11" loading="lazy" />
+        <span class="unit-badge">WEEK 3 · UNIT 11</span>
+      </div>
+      <div class="unit-body">
+        <h3>Argument &amp; Essay Connectors</h3>
+        <p class="q-en">Who deserves to be Class President: the smartest student, the most popular, or the best listener?</p>
+        <p class="q-ko">학급 회장은 성적이 가장 좋은 학생, 가장 인기 있는 학생, 가장 잘 경청하는 학생 중 누가 맡아야 할까?</p>
+        <div class="unit-links">
+          <a class="btn-en" href="student-book.html#p195">📘 학생용 p.195</a>
+          <a class="btn-ko" href="teachers-book.html#p389">📕 교사용 p.195-T</a>
+        </div>
+      </div>
+    </div>
+    <div class="unit-card">
+      <div class="unit-thumb">
+        <img src="assets/photos/u12.jpg" alt="Unit 12" loading="lazy" />
+        <span class="unit-badge">WEEK 3 · UNIT 12</span>
+      </div>
+      <div class="unit-body">
+        <h3>Capstone: Putting It All Together</h3>
+        <p class="q-en">Do kids today have a responsibility to care about mistakes made before they were born?</p>
+        <p class="q-ko">우리가 태어나기 전에 일어난 역사적 잘못에 대해 지금 청소년도 책임을 느껴야 할까?</p>
+        <div class="unit-links">
+          <a class="btn-en" href="student-book.html#p214">📘 학생용 p.214</a>
+          <a class="btn-ko" href="teachers-book.html#p427">📕 교사용 p.214-T</a>
+        </div>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <div class="web-float-bar">
+    <a href="index.html" class="active">🏠 홈</a>
+    <a href="student-book.html">📘 학생용 (234p)</a>
+    <a href="teachers-book.html">📕 교사용 (468p)</a>
+    <span class="sep"></span>
+    <a href="student-book.html#p2">📋 24편 트래커</a>
+    <a href="student-book.html#p233">🛠️ Handbook</a>
+  </div>
+</body>
+</html>
